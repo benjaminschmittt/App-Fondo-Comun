@@ -16,7 +16,7 @@ import {
   Bar,
 } from "recharts";
 import { TrendingUp, Wallet, Layers, PiggyBank, FileDown } from "lucide-react";
-import { CHART_COLORS, money, pct, numero, fechaCorta, fechaLarga, bytes } from "@/lib/theme";
+import { CHART_COLORS, money, pct, numero, fechaCorta } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { MetricCard } from "@/components/metric-card";
 import { SectionCard } from "@/components/section-card";
@@ -25,9 +25,7 @@ import { DataTable, type DataTableColumn } from "@/components/data-table";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import type { MiInversion } from "@/data/inversion";
-import type { listarDocumentosCliente } from "@/data/documentos";
 import type { listarCobrosFeeCliente } from "@/data/comisiones";
-import { DocumentDownloadButton } from "./document-download-button";
 
 function RendimientoStat({ label, valor }: { label: string; valor: number | null }) {
   const toneClass =
@@ -51,16 +49,13 @@ function RendimientoStat({ label, valor }: { label: string; valor: number | null
 
 type Posicion = MiInversion["fondo"]["positions"][number];
 type Movimiento = MiInversion["movimientos"][number];
-type Documento = Awaited<ReturnType<typeof listarDocumentosCliente>>[number];
 type CobroFee = Awaited<ReturnType<typeof listarCobrosFeeCliente>>[number];
 
 export function DashboardView({
   data,
-  documentos,
   cobrosFee,
 }: {
   data: MiInversion;
-  documentos: Documento[];
   cobrosFee: CobroFee[];
 }) {
   const [breakdown, setBreakdown] = useState<"tipo" | "sector">("tipo");
@@ -161,31 +156,6 @@ export function DashboardView({
     },
   ];
 
-  const documentColumns: DataTableColumn<Documento>[] = [
-    {
-      key: "nombre",
-      header: "Nombre",
-      render: (d) => <span className="font-semibold text-foreground">{d.nombre}</span>,
-    },
-    {
-      key: "fecha",
-      header: "Fecha",
-      render: (d) => <span className="text-muted-foreground">{fechaLarga(d.createdAt)}</span>,
-    },
-    {
-      key: "tamanio",
-      header: "Tamaño",
-      align: "right",
-      render: (d) => <span className="text-muted-foreground">{bytes(d.tamanioBytes)}</span>,
-    },
-    {
-      key: "accion",
-      header: "",
-      align: "right",
-      render: (d) => <DocumentDownloadButton id={d.id} nombre={d.nombre} />,
-    },
-  ];
-
   const feeColumns: DataTableColumn<CobroFee>[] = [
     {
       key: "periodo",
@@ -220,8 +190,6 @@ export function DashboardView({
           </a>
         </Button>
       </div>
-
-      {/* 1. Lo primero: cuanto vale tu inversion, cuanto pusiste y como viene */}
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricCard
           variant="hero"
@@ -238,10 +206,11 @@ export function DashboardView({
           }
         />
         <MetricCard
-          icon={<TrendingUp size={14} />}
-          label="Aportes netos"
-          value={money(data.aportesNetos)}
-          sub="capital invertido"
+          icon={<Layers size={14} />}
+          label="Valor de la cuotaparte"
+          value={money(navActual, 2)}
+          sub={pct(navVar) + " vs. corte anterior"}
+          subTone={navVar >= 0 ? "pos" : "neg"}
         />
         <MetricCard
           icon={<PiggyBank size={14} />}
@@ -250,71 +219,13 @@ export function DashboardView({
           sub={`sobre ${numero(data.fondo.cuotapartesTotales, 0)} totales`}
         />
         <MetricCard
-          icon={<Layers size={14} />}
-          label="Valor de la cuotaparte"
-          value={money(navActual, 2)}
-          sub={pct(navVar) + " vs. corte anterior"}
-          subTone={navVar >= 0 ? "pos" : "neg"}
+          icon={<TrendingUp size={14} />}
+          label="Aportes netos"
+          value={money(data.aportesNetos)}
+          sub="capital invertido"
         />
       </div>
 
-      {/* 2. Tu cuenta: como evoluciono, que moviste y que se te cobro */}
-      <h2 className="mt-10 mb-4 border-b border-border pb-2 font-heading text-xl font-semibold text-foreground">
-        Tu cuenta
-      </h2>
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
-        <div className="lg:col-span-3 [&>*]:h-full">
-          <ChartCard title="Evolucion de tu inversion">
-            <ResponsiveContainer width="100%" height={260}>
-              <LineChart data={serieChart} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
-                <CartesianGrid {...chartGridProps} />
-                <XAxis dataKey="label" tick={chartAxisTick} axisLine={false} tickLine={false} />
-                <YAxis
-                  tick={chartAxisTick}
-                  axisLine={false}
-                  tickLine={false}
-                  width={64}
-                  tickFormatter={(v: number) =>
-                    "$" + new Intl.NumberFormat("es-AR", { notation: "compact" }).format(v)
-                  }
-                />
-                <Tooltip formatter={(v) => [money(Number(v)), "Valor"]} contentStyle={chartTooltipStyle} />
-                <Line
-                  type="monotone"
-                  dataKey="valorInversion"
-                  stroke="var(--primary)"
-                  strokeWidth={2.5}
-                  dot={false}
-                  activeDot={{ r: 5 }}
-                  connectNulls
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </ChartCard>
-        </div>
-        <div className="lg:col-span-2 [&>*]:h-full">
-          <SectionCard title="Tus movimientos">
-            <DataTable
-              columns={movementColumns}
-              rows={data.movimientos.map((mv, idx) => ({ ...mv, idx }))}
-              rowKey={(mv) => mv.idx}
-              emptyTitle="Sin movimientos"
-              emptyDescription="Todavia no registras aportes ni retiros."
-            />
-          </SectionCard>
-        </div>
-      </div>
-
-      {cobrosFee.length > 0 && (
-        <SectionCard title="Comisiones" className="mt-5">
-          <DataTable columns={feeColumns} rows={cobrosFee} rowKey={(c) => c.id} />
-        </SectionCard>
-      )}
-
-      {/* 3. El fondo: rendimiento, cuotaparte y en que esta invertido */}
-      <h2 className="mt-10 mb-4 border-b border-border pb-2 font-heading text-xl font-semibold text-foreground">
-        El fondo
-      </h2>
       <SectionCard title="Rendimiento del fondo" className="mb-5">
         <div className="grid grid-cols-3 gap-4">
           <RendimientoStat label="Mensual" valor={data.fondo.rendimiento.mensual} />
@@ -324,33 +235,34 @@ export function DashboardView({
       </SectionCard>
 
       <div className="mb-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <ChartCard title="Evolucion del valor de la cuotaparte">
-          <ResponsiveContainer width="100%" height={240}>
-            <LineChart data={navChart} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
+        <ChartCard title="Evolucion de tu inversion">
+          <ResponsiveContainer width="100%" height={260}>
+            <LineChart data={serieChart} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
               <CartesianGrid {...chartGridProps} />
               <XAxis dataKey="label" tick={chartAxisTick} axisLine={false} tickLine={false} />
               <YAxis
                 tick={chartAxisTick}
                 axisLine={false}
                 tickLine={false}
-                width={44}
-                domain={["dataMin - 4", "dataMax + 4"]}
+                width={64}
+                tickFormatter={(v: number) =>
+                  "$" + new Intl.NumberFormat("es-AR", { notation: "compact" }).format(v)
+                }
               />
-              <Tooltip
-                formatter={(v) => [money(Number(v), 2), "Cuotaparte"]}
-                contentStyle={chartTooltipStyle}
-              />
+              <Tooltip formatter={(v) => [money(Number(v)), "Valor"]} contentStyle={chartTooltipStyle} />
               <Line
                 type="monotone"
-                dataKey="valorCuotaparte"
-                stroke="var(--accent)"
+                dataKey="valorInversion"
+                stroke="var(--primary)"
                 strokeWidth={2.5}
                 dot={false}
                 activeDot={{ r: 5 }}
+                connectNulls
               />
             </LineChart>
           </ResponsiveContainer>
         </ChartCard>
+
         <ChartCard
           title="Composicion del fondo"
           action={
@@ -416,8 +328,36 @@ export function DashboardView({
         </ChartCard>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
-        <ChartCard title="Principales posiciones del fondo" className="lg:col-span-2">
+      <div className="mb-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <ChartCard title="Evolucion del valor de la cuotaparte">
+          <ResponsiveContainer width="100%" height={240}>
+            <LineChart data={navChart} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
+              <CartesianGrid {...chartGridProps} />
+              <XAxis dataKey="label" tick={chartAxisTick} axisLine={false} tickLine={false} />
+              <YAxis
+                tick={chartAxisTick}
+                axisLine={false}
+                tickLine={false}
+                width={44}
+                domain={["dataMin - 4", "dataMax + 4"]}
+              />
+              <Tooltip
+                formatter={(v) => [money(Number(v), 2), "Cuotaparte"]}
+                contentStyle={chartTooltipStyle}
+              />
+              <Line
+                type="monotone"
+                dataKey="valorCuotaparte"
+                stroke="var(--accent)"
+                strokeWidth={2.5}
+                dot={false}
+                activeDot={{ r: 5 }}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </ChartCard>
+
+        <ChartCard title="Principales posiciones del fondo">
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={bardata} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
               <CartesianGrid {...chartGridProps} />
@@ -440,7 +380,10 @@ export function DashboardView({
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
-        <SectionCard title="Posiciones actuales del fondo" className="lg:col-span-3">
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <SectionCard title="Posiciones actuales del fondo">
           <DataTable
             columns={positionColumns}
             rows={posicionesOrdenadas}
@@ -449,18 +392,23 @@ export function DashboardView({
             emptyDescription="El fondo todavia no tiene posiciones cargadas."
           />
         </SectionCard>
+
+        <SectionCard title="Tus movimientos">
+          <DataTable
+            columns={movementColumns}
+            rows={data.movimientos.map((mv, idx) => ({ ...mv, idx }))}
+            rowKey={(mv) => mv.idx}
+            emptyTitle="Sin movimientos"
+            emptyDescription="Todavia no registras aportes ni retiros."
+          />
+        </SectionCard>
       </div>
 
-      {/* 4. Respaldo: documentos del fondo */}
-      <SectionCard title="Documentos" className="mt-5">
-        <DataTable
-          columns={documentColumns}
-          rows={documentos}
-          rowKey={(d) => d.id}
-          emptyTitle="Sin documentos"
-          emptyDescription="Todavía no hay documentos de respaldo cargados para este fondo."
-        />
-      </SectionCard>
+      {cobrosFee.length > 0 && (
+        <SectionCard title="Comisiones" className="mt-5">
+          <DataTable columns={feeColumns} rows={cobrosFee} rowKey={(c) => c.id} />
+        </SectionCard>
+      )}
 
       <div className="mt-7 text-center text-[11.5px] leading-relaxed text-muted-foreground">
         El rendimiento del fondo es Time-Weighted Return (TWR): no lo afectan los aportes/retiros de

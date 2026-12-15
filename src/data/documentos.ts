@@ -1,7 +1,7 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { requireClient, requireAdmin } from "./auth";
+import { requireAdmin } from "./auth";
 import { getDefaultFundId } from "./fondo";
 
 // Bucket privado de Storage donde viven los PDFs. Sin politicas de
@@ -10,17 +10,6 @@ import { getDefaultFundId } from "./fondo";
 export const FUND_DOCUMENTS_BUCKET = "fund-documents";
 
 export const PDF_MAX_BYTES = 15 * 1024 * 1024; // 15MB, igual al limite del bucket.
-
-// Documentos del fondo del cliente autenticado (resuelto desde la sesion,
-// nunca de un parametro). Mismo fondo default que el resto del dashboard.
-export async function listarDocumentosCliente() {
-  await requireClient();
-  const fundId = await getDefaultFundId();
-  return prisma.fundDocument.findMany({
-    where: { fundId },
-    orderBy: { createdAt: "desc" },
-  });
-}
 
 export async function listarDocumentosAdmin() {
   await requireAdmin();

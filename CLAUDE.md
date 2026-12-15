@@ -115,11 +115,17 @@ proyecto, desplegado en Vercel.
   de Martín — nunca un email hardcodeado en el código, es un flag por
   cuenta, seteable solo con la `service_role` key). Usar con criterio.
 - **Documentos del fondo:** el admin sube PDFs de respaldo de la cuenta de
-  inversión (banco/broker) en `/admin/documentos`; los clientes del mismo
-  fondo los ven y descargan en su dashboard vía URL firmada (bucket privado
+  inversión (banco/broker) en `/admin/documentos` (bucket privado
   `fund-documents` en Supabase Storage, sin políticas RLS de storage —
   toda subida/descarga pasa por el servidor con la `service_role` key). Tabla
   `fund_documents` (solo metadata). No es a nivel cliente, es a nivel fondo.
+  **Desde 2026-12-15 los clientes ya NO ven documentos en su dashboard**
+  (el usuario pidió sacarlos): se borraron la sección, el botón de descarga
+  y la acción `obtenerUrlDescargaCliente`. La parte admin sigue intacta y
+  los archivos ya subidos siguen en el bucket. Si se quiere volver a
+  mostrarlos al cliente, hay que reimplementar eso (ver commit anterior de
+  `dashboard-view.tsx`) — la regla de siempre: el fondo se resuelve del
+  servidor, nunca de un parámetro del navegador.
 - **Fase 3, Etapa 6 (comisión de performance / marca de agua): completa**,
   no solo diseñada — schema (`ManagerAccount`, `ClientHighWaterMark`,
   `FeePeriod`, `PerformanceFeeCalculation`, `ShareTransfer`), módulo de
