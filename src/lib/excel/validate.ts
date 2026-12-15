@@ -1,4 +1,5 @@
 import type { ParsedWorkbook, SheetRecord } from "./parse";
+import { TOLERANCIA_NAV } from "@/lib/valuaciones";
 import {
   ValorCuotaparteRow,
   PosicionRow,
@@ -74,7 +75,7 @@ function parseSheet<T>(
   return out;
 }
 
-const TOLERANCIA_NAV = 0.005; // 0.5%
+// TOLERANCIA_NAV vive en @/lib/valuaciones (la comparte el panel admin manual).
 const TOLERANCIA_TOTAL = 0.01; // 1%
 
 export function validateWorkbook(wb: ParsedWorkbook): ValidationResult {

@@ -142,32 +142,50 @@ proyecto, desplegado en Vercel.
 
 ## Qué falta (ver el plan para el detalle etapa por etapa)
 
-El rediseño visual (V0→V6), la Etapa 2 (reportes PDF), la Etapa 3 (2FA) y
-la Etapa 6 (comisión de performance) ya terminaron. Sigue: Etapa 4 (panel
-admin sin depender del Excel — **ver "Etapa 4 intentada y revertida"
-abajo antes de reabrirla**) → Etapa 5 (notificaciones por email, bloqueada
-por el dominio de Resend) → Etapa 7 (integración con broker, solo
-evaluación) → Etapa 8 (app mobile — **ya decidido: PWA**, no nativa).
+El rediseño visual (V0→V6), la Etapa 2 (reportes PDF), la Etapa 3 (2FA), la
+Etapa 4 (panel admin manual, reimplementado con control de origen — ver
+abajo) y la Etapa 6 (comisión de performance) ya terminaron. Sigue: Etapa 5
+(notificaciones por email, bloqueada por el dominio de Resend) → Etapa 7
+(integración con broker, solo evaluación) → Etapa 8 (app mobile — **ya
+decidido: PWA**, no nativa).
 
-**Etapa 4 intentada y revertida (2026-08-24):** se implementó un panel
-manual (`/admin/clientes|movimientos|posiciones|valuaciones|auditoria`,
-CRUD fila por fila) y se probó en producción (creación de cliente y
-edición de posición reales, ambas quedaron bien auditadas). Se revirtió
-(`git revert`, no `reset`, porque ya estaba pusheado) por una razón de
-diseño, no un bug: el importador de Excel hace **reemplazo total** de los
-movimientos de un cliente en un fondo cada vez que se reimporta un archivo
-que lo menciona (`src/lib/excel/import.ts` — borra todos sus
-`ClientMovement` y los recarga solo con lo que trae ese archivo). Un
-movimiento cargado a mano por el panel manual **desaparece sin aviso** la
-próxima vez que se sube un Excel que toque a ese mismo cliente — las dos
-vías de escritura no son compatibles tal como está armado el importador
-hoy. Si se retoma esta etapa, hay que resolver esa reconciliación primero
-(ej.: que el importador NO borre movimientos que no vinieron de un Excel,
-marcándolos con su origen; o aceptar que el panel manual solo cubra
-clientes/auditoría, secciones que no compiten con el importador). El
-cliente de prueba que quedó cargado en producción de esta prueba
-(`CLI-T99`, `test.claude.etapa4@prueba-carga.test`) no se borró — sigue en
-la tabla `clients`, sin cuenta de login (nunca se invitó).
+**Etapa 4 — panel admin manual, reimplementado (2026-12-15).** La primera
+versión (2026-08-24) se revirtió porque el importador de Excel hace
+reemplazo total de los movimientos de un cliente en cada carga y borraba en
+silencio lo cargado a mano. Ahora conviven así — **no lo rompas**:
+
+- Pantallas: `/admin` (alta/edición de clientes), `/admin/movimientos`,
+  `/admin/posiciones`, `/admin/valuaciones`, `/admin/auditoria` (solo lectura).
+- Columna `origen` (enum `DataOrigin`: `excel` | `manual`, default `excel`)
+  en `clients`, `client_movements`, `positions`, `fund_nav` y `fund_snapshot`
+  (migración `20261215120000_origen_datos`, aditiva — verificá con
+  `prisma migrate status` si ya se aplicó en producción).
+- **Importador** (`src/lib/excel/import.ts`): solo borra/reemplaza filas
+  `origen = excel`. Clientes y valuaciones (upsert) con `origen = manual` no
+  se pisan. Un movimiento del Excel idéntico a uno manual (cliente, fondo,
+  fecha, tipo, monto) se omite para no duplicar el aporte; en posiciones,
+  si choca la clave (fondo, fecha, ticker) gana la manual. Todo lo omitido
+  se informa (`omitidosPorManual` en el resultado, en la pantalla de
+  importación y en el script de auto-sync). Lógica pura y testeada en
+  `src/lib/excel/reconciliar.ts`.
+- **Panel:** lo `manual` se edita y borra libremente. Movimientos y
+  posiciones `excel` son de solo lectura en el panel (se corrigen en el
+  Excel: editarlos duplicaría o los haría reaparecer). Clientes y
+  valuaciones `excel` se pueden editar (pasan a `manual`); una valuación
+  `excel` no se puede borrar desde el panel.
+- **Validaciones que replican las del importador** (sin ellas el dashboard
+  muestra números inconsistentes en silencio): un movimiento o posición
+  necesita un valor de cuotaparte en su fecha; total del fondo ÷ cuotapartes
+  totales debe coincidir con el valor de cuotaparte (±0,5%,
+  `src/lib/valuaciones.ts`); no se borra una fecha de valuación que aún tiene
+  movimientos o posiciones; no se crea/mueve/edita/borra un movimiento (ni
+  se edita/borra un NAV) dentro de un período de comisión ya aplicado.
+- Sin cruzar aún "total del fondo vs suma de posiciones" (el Excel sí lo
+  hace; el panel carga fila por fila y no puede exigirlo de a una).
+- El cliente de prueba `CLI-T99` (`test.claude.etapa4@prueba-carga.test`) de
+  la primera prueba sigue en `clients`, sin cuenta de login.
+- Para dejar el Excel del todo: falta una acción única "pasar todo a manual"
+  (hoy las filas `excel` solo se corrigen reimportando).
 
 Detalle menor pendiente de Etapa 6: no hay tests automatizados (Vitest)
 para las funciones que ESCRIBEN en la base (`calcularPeriodo`/

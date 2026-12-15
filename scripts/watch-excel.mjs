@@ -53,6 +53,13 @@ async function subir() {
       console.log(
         `  OK — ${r.clientes} clientes, ${r.movimientos} movimientos, ${r.posiciones} posiciones, ${r.historicoCuotaparte} valuaciones.`
       );
+      const o = data.omitidosPorManual;
+      if (o) {
+        const partes = Object.entries(o).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${k}`);
+        if (partes.length > 0) {
+          console.log(`  Omitido (ya estaba cargado o editado a mano en el panel): ${partes.join(", ")}.`);
+        }
+      }
     } else {
       console.error(`  ERROR de importación:`, data.errors ?? data.error);
     }

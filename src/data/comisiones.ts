@@ -476,3 +476,27 @@ export async function listarCobrosFeeCliente() {
     cuotapartes: t.shares.toNumber(),
   }));
 }
+
+// Guardrails para el panel admin manual (Fase 3, Etapa 4): crear, mover,
+// editar o borrar un movimiento (o editar/borrar un NAV) con fecha ya usada
+// en un calculo de comision APLICADO corromperia calcularInversion()/
+// tirAnualizada() y los montos ya cobrados (ver bug real ya corregido una
+// vez, documentado en CLAUDE.md). Un movimiento NUEVO con fecha posterior
+// al cierre del periodo cobrado no se bloquea; un NAV nuevo tampoco.
+export async function movimientoAfectaComisionAplicada(
+  clientId: string,
+  fundId: string,
+  fecha: Date
+): Promise<boolean> {
+  const calc = await prisma.performanceFeeCalculation.findFirst({
+    where: { clientId, fundId, status: "applied", feePeriod: { periodEnd: { gte: fecha } } },
+  });
+  return calc !== null;
+}
+
+export async function fechaNavAfectaComisionAplicada(fundId: string, fecha: Date): Promise<boolean> {
+  const period = await prisma.feePeriod.findFirst({
+    where: { fundId, status: "applied", periodEnd: { gte: fecha } },
+  });
+  return period !== null;
+}

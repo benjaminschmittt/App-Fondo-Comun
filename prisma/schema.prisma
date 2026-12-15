@@ -21,6 +21,15 @@ enum MovementType {
   retiro
 }
 
+// De donde vino una fila editable a mano. El importador de Excel solo
+// reemplaza lo que el mismo cargo (origen = excel); lo cargado o editado
+// desde el panel admin (origen = manual) nunca se borra ni se pisa por
+// reimportar un archivo. Ver src/lib/excel/reconciliar.ts.
+enum DataOrigin {
+  excel
+  manual
+}
+
 enum ImportStatus {
   ok
   error
@@ -76,13 +85,14 @@ model Fund {
 // Un cliente del fondo. Se vincula a su cuenta de login (Supabase Auth)
 // por email — no guardamos password ni datos de autenticacion aca.
 model Client {
-  id        String   @id @default(uuid()) @db.Uuid
-  clienteId String   @unique @map("cliente_id")
+  id        String     @id @default(uuid()) @db.Uuid
+  clienteId String     @unique @map("cliente_id")
   nombre    String
-  email     String   @unique
-  activo    Boolean  @default(true)
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  email     String     @unique
+  activo    Boolean    @default(true)
+  origen    DataOrigin @default(excel)
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
 
   movements   ClientMovement[]
   clientFunds ClientFund[]
@@ -113,11 +123,12 @@ model ClientFund {
 // fecha de corte). Es la serie que se usa para calcular cuotapartes y
 // valor de inversion de cada cliente en cualquier fecha.
 model FundNav {
-  id              String   @id @default(uuid()) @db.Uuid
-  fundId          String   @map("fund_id") @db.Uuid
-  fund            Fund     @relation(fields: [fundId], references: [id], onDelete: Cascade)
-  fecha           DateTime @db.Date
-  valorCuotaparte Decimal  @map("valor_cuotaparte") @db.Decimal(18, 6)
+  id              String     @id @default(uuid()) @db.Uuid
+  fundId          String     @map("fund_id") @db.Uuid
+  fund            Fund       @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  fecha           DateTime   @db.Date
+  valorCuotaparte Decimal    @map("valor_cuotaparte") @db.Decimal(18, 6)
+  origen          DataOrigin @default(excel)
 
   @@unique([fundId, fecha])
   @@map("fund_nav")
@@ -126,12 +137,13 @@ model FundNav {
 // Metadatos oficiales de un fondo por fecha de corte (declarados por el
 // admin, validados contra la suma de posiciones al importar).
 model FundSnapshot {
-  id                 String   @id @default(uuid()) @db.Uuid
-  fundId             String   @map("fund_id") @db.Uuid
-  fund               Fund     @relation(fields: [fundId], references: [id], onDelete: Cascade)
-  fecha              DateTime @db.Date
-  valorTotalFondo    Decimal  @map("valor_total_fondo") @db.Decimal(18, 2)
-  cuotapartesTotales Decimal  @map("cuotapartes_totales") @db.Decimal(18, 6)
+  id                 String     @id @default(uuid()) @db.Uuid
+  fundId             String     @map("fund_id") @db.Uuid
+  fund               Fund       @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  fecha              DateTime   @db.Date
+  valorTotalFondo    Decimal    @map("valor_total_fondo") @db.Decimal(18, 2)
+  cuotapartesTotales Decimal    @map("cuotapartes_totales") @db.Decimal(18, 6)
+  origen             DataOrigin @default(excel)
 
   @@unique([fundId, fecha])
   @@map("fund_snapshot")
@@ -140,17 +152,18 @@ model FundSnapshot {
 // Posiciones de un fondo en una fecha de corte. Informacion publica para
 // todos los clientes de ese fondo (no es privada por cliente).
 model Position {
-  id              String   @id @default(uuid()) @db.Uuid
-  fundId          String   @map("fund_id") @db.Uuid
-  fund            Fund     @relation(fields: [fundId], references: [id], onDelete: Cascade)
-  fecha           DateTime @db.Date
+  id              String     @id @default(uuid()) @db.Uuid
+  fundId          String     @map("fund_id") @db.Uuid
+  fund            Fund       @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  fecha           DateTime   @db.Date
   ticker          String
   nombre          String
-  tipoInstrumento String   @map("tipo_instrumento")
+  tipoInstrumento String     @map("tipo_instrumento")
   sector          String
-  cantidad        Decimal  @db.Decimal(18, 4)
-  precio          Decimal  @db.Decimal(18, 4)
-  valorMercado    Decimal  @map("valor_mercado") @db.Decimal(18, 2)
+  cantidad        Decimal    @db.Decimal(18, 4)
+  precio          Decimal    @db.Decimal(18, 4)
+  valorMercado    Decimal    @map("valor_mercado") @db.Decimal(18, 2)
+  origen          DataOrigin @default(excel)
 
   @@unique([fundId, fecha, ticker])
   @@index([fundId, fecha])
@@ -169,6 +182,7 @@ model ClientMovement {
   fecha    DateTime     @db.Date
   tipo     MovementType
   monto    Decimal      @db.Decimal(18, 2)
+  origen   DataOrigin   @default(excel)
 
   @@index([clientId, fecha])
   @@index([fundId, fecha])
