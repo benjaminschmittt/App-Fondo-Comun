@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { Download } from "lucide-react";
 import { obtenerUrlDescargaCliente } from "./actions";
 import { Button } from "@/components/ui/button";
 
@@ -11,9 +12,8 @@ export function DocumentDownloadButton({ id, nombre }: { id: string; nombre: str
   return (
     <div className="flex flex-col items-end gap-1">
       <Button
-        variant="link"
-        size="sm"
-        className="h-auto p-0"
+        variant="outline"
+        size="icon-sm"
         disabled={pending}
         aria-label={`Descargar ${nombre}`}
         onClick={() => {
@@ -25,9 +25,9 @@ export function DocumentDownloadButton({ id, nombre }: { id: string; nombre: str
           });
         }}
       >
-        {pending ? "Preparando..." : "Descargar"}
+        <Download />
       </Button>
-      {error && <span className="text-xs text-neg">{error}</span>}
+      {error && <span className="text-[11px] text-neg">{error}</span>}
     </div>
   );
 }

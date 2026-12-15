@@ -94,7 +94,7 @@ export default async function AdminPage() {
   ];
 
   return (
-    <div className="space-y-10">
+    <div className="fade-up space-y-5">
       <h1 className="sr-only">Panel administrador — Clientes</h1>
       <SectionCard title="Estado del fondo">
         {ultimaImportacion ? (

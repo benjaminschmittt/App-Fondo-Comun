@@ -6,35 +6,52 @@ const SUB_TONE_CLASS = {
   muted: "text-muted-foreground",
 } as const;
 
-// Celda de una fila de indicadores separada por lineas finas (ver el
-// dashboard): etiqueta chica, cifra en serif, una linea de contexto.
-// Sin caja propia — la fila que la contiene pone las reglas.
 export function MetricCard({
+  icon,
   label,
   value,
   sub,
   subTone = "muted",
+  variant = "default",
   className,
 }: {
+  icon?: React.ReactNode;
   label: string;
   value: string;
   sub?: string;
   subTone?: keyof typeof SUB_TONE_CLASS;
+  variant?: "default" | "hero";
   className?: string;
 }) {
+  const hero = variant === "hero";
+
   return (
     <div
       className={cn(
-        "border-l border-border py-5 pl-5 first:border-l-0 first:pl-0 max-lg:odd:border-l-0 max-lg:odd:pl-0 max-lg:nth-[n+3]:border-t",
+        "rounded-2xl bg-card p-7 ring-1 ring-black/5 shadow-[var(--shadow-card)]",
+        hero && "bg-primary text-primary-foreground shadow-[var(--shadow-hero)] ring-0",
         className
       )}
     >
-      <div className="text-sm text-muted-foreground">{label}</div>
-      <div className="tnum mt-1 font-heading text-[28px] leading-tight text-foreground">
+      <div
+        className={cn(
+          "label-eyebrow flex items-center gap-2",
+          hero ? "text-primary-foreground/65" : "text-muted-foreground"
+        )}
+      >
+        {icon}
+        {label}
+      </div>
+      <div className="tnum mt-2.5 text-[26px] leading-none font-semibold">
         {value}
       </div>
       {sub && (
-        <div className={cn("tnum mt-1 text-[13px]", SUB_TONE_CLASS[subTone])}>
+        <div
+          className={cn(
+            "tnum mt-1.5 text-[13px]",
+            hero ? "text-gold-soft" : SUB_TONE_CLASS[subTone]
+          )}
+        >
           {sub}
         </div>
       )}

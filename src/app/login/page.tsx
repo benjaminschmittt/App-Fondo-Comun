@@ -1,42 +1,51 @@
 import type { Metadata } from "next";
-import { AuthHeader } from "@/components/auth-shell";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "Iniciar sesión" };
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <AuthHeader />
-
-      <main className="flex flex-1 items-center">
-        <div className="mx-auto grid w-full max-w-[1160px] gap-12 px-5 py-14 md:px-8 lg:grid-cols-[1fr_400px] lg:gap-24 lg:py-20">
-          <div className="max-w-xl self-center">
-            <h1 className="font-heading text-[44px] leading-[1.08] text-foreground sm:text-[56px]">
-              Tu inversión, con el detalle completo.
-            </h1>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-              El valor de tu participación, tus cuotapartes y los movimientos de tu
-              cuenta, al último corte del fondo.
-            </p>
+    <div className="flex min-h-screen items-center justify-center bg-[radial-gradient(1200px_600px_at_50%_-10%,var(--navy)_0%,var(--navy-800)_45%,var(--navy-900)_100%)] p-5">
+      <div className="w-full max-w-105">
+        <div className="fade-up mb-7 flex flex-col items-center">
+          <div className="mb-4 flex size-19.5 items-center justify-center rounded-full border-[1.5px] border-gold bg-white/4">
+            <span className="font-heading text-3xl font-semibold text-gold-soft">
+              F
+            </span>
           </div>
-
-          <div className="lg:border-l lg:border-border lg:pl-16">
-            <h2 className="font-heading text-2xl text-foreground">
-              Ingresá a tu cuenta
-            </h2>
-            <div className="mt-6">
-              <LoginForm />
+          <div className="text-center">
+            <div className="font-heading text-2xl font-semibold tracking-wide text-white">
+              Fondo Privado
+            </div>
+            <div className="mt-1 text-[11px] tracking-[0.2em] text-gold-soft uppercase">
+              Portal de Clientes
             </div>
           </div>
         </div>
-      </main>
 
-      <footer className="border-t border-border">
-        <div className="mx-auto max-w-[1160px] px-5 py-4 text-sm text-muted-foreground md:px-8">
-          Acceso exclusivo para clientes del fondo.
+        <div
+          className="fade-up rounded-2xl bg-card p-7 shadow-[0_24px_60px_rgba(0,17,46,0.45)]"
+          style={{ animationDelay: "80ms" }}
+        >
+          <div className="mb-5">
+            <div className="text-[10.5px] font-semibold tracking-[0.15em] text-gold uppercase">
+              Acceso exclusivo
+            </div>
+            <h1 className="mt-1.5 font-heading text-xl text-ink">
+              Bienvenido
+            </h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Ingresa con tus credenciales para ver tu inversion.
+            </p>
+          </div>
+
+          <LoginForm />
         </div>
-      </footer>
+
+        <div className="mt-6 text-center text-[11.5px] leading-relaxed text-white/45">
+          Acceso exclusivo para clientes del fondo
+        </div>
+      </div>
     </div>
   );
 }

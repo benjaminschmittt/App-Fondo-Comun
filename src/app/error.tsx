@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { AuthShell } from "@/components/auth-shell";
 import { Button } from "@/components/ui/button";
 
 export default function Error({
@@ -16,23 +15,27 @@ export default function Error({
   }, [error]);
 
   return (
-    <AuthShell
-      title="Algo salió mal"
-      description={
-        <>
+    <div className="flex min-h-screen items-center justify-center bg-background p-5">
+      <div className="fade-up max-w-95 text-center">
+        <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-full border-[1.5px] border-neg bg-card">
+          <span className="text-2xl text-neg">!</span>
+        </div>
+        <h1 className="mb-2 font-heading text-xl text-ink">
+          Algo salió mal
+        </h1>
+        <p className="mb-6 text-sm text-muted-foreground">
           Ocurrió un error inesperado. Podés intentar de nuevo.
           {error.digest && (
             <>
               <br />
-              <span className="text-sm">Referencia: {error.digest}</span>
+              <span className="text-xs text-muted-foreground">
+                Referencia: {error.digest}
+              </span>
             </>
           )}
-        </>
-      }
-    >
-      <Button onClick={reset} size="lg">
-        Reintentar
-      </Button>
-    </AuthShell>
+        </p>
+        <Button onClick={reset}>Reintentar</Button>
+      </div>
+    </div>
   );
 }

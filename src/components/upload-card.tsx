@@ -54,8 +54,8 @@ export function UploadCard({
         if (e.key === "Enter" || e.key === " ") inputRef.current?.click();
       }}
       className={cn(
-        "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-input bg-card px-6 py-9 text-center transition-colors outline-none hover:border-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/40",
-        dragOver && "border-primary bg-muted"
+        "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-border px-6 py-9 text-center transition-colors hover:border-accent/50 hover:bg-muted/40",
+        dragOver && "border-accent bg-muted/60"
       )}
     >
       <input
@@ -70,7 +70,7 @@ export function UploadCard({
       />
       {fileName ? (
         <>
-          <SelectedIcon className="size-7 text-primary" />
+          <SelectedIcon className="size-7 text-accent" />
           <div className="text-sm font-medium text-foreground">{fileName}</div>
           <div className="text-xs text-muted-foreground">
             Click o arrastrá otro archivo para cambiarlo
@@ -78,8 +78,8 @@ export function UploadCard({
         </>
       ) : (
         <>
-          <UploadCloud className="size-6 text-muted-foreground" />
-          <div className="font-heading text-lg text-foreground">{title}</div>
+          <UploadCloud className="size-7 text-muted-foreground" />
+          <div className="text-sm font-medium text-foreground">{title}</div>
           <div className="text-xs text-muted-foreground">{hint}</div>
         </>
       )}

@@ -1,12 +1,15 @@
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-// Estado en texto plano con un marcador cuadrado: nada de pildoras de color.
-// El color lo da el tono; el contraste de cada uno sobre el papel supera 4.5:1.
 const TONE_CLASS = {
-  pos: "text-pos",
-  neg: "text-neg",
-  warn: "text-warn",
-  muted: "text-muted-foreground",
+  pos: "bg-pos-soft text-pos",
+  neg: "bg-neg-soft text-neg",
+  warn: "bg-warn-soft text-warn",
+  // Outline en vez de fondo tintado: bg-muted + text-muted-foreground da
+  // ~4.27:1 de contraste, por debajo del 4.5:1 que pide WCAG AA para texto
+  // normal. Sin fondo propio (bg-transparent, apoyado en la card blanca de
+  // atrás) el mismo texto sube a ~4.8:1.
+  muted: "border-border bg-transparent text-muted-foreground",
 } as const;
 
 export function StatusBadge({
@@ -19,15 +22,15 @@ export function StatusBadge({
   className?: string;
 }) {
   return (
-    <span
+    <Badge
+      variant="outline"
       className={cn(
-        "inline-flex items-center gap-2 text-sm font-medium",
+        "border-transparent font-semibold capitalize",
         TONE_CLASS[tone],
         className
       )}
     >
-      <span aria-hidden className="size-1.5 shrink-0 bg-current" />
-      <span className="inline-block first-letter:uppercase">{children}</span>
-    </span>
+      {children}
+    </Badge>
   );
 }

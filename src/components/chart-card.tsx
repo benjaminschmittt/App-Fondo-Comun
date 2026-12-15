@@ -1,20 +1,20 @@
 import { SectionCard } from "@/components/section-card";
 
-// Estilos compartidos para Recharts — lineas finas sobre el papel, sin
-// relleno ni sombras, tomados de los tokens del sistema de diseño.
+// Estilos compartidos para Recharts — sobrios, tomados de los tokens del
+// sistema de diseño en vez de strings de color sueltos por grafico.
 export const chartTooltipStyle: React.CSSProperties = {
-  borderRadius: 0,
-  border: "1px solid var(--rule-strong)",
+  borderRadius: 8,
+  border: "1px solid var(--border)",
   fontSize: 13,
-  boxShadow: "none",
-  background: "var(--paper-raised)",
-  color: "var(--ink)",
+  boxShadow: "0 8px 24px rgba(15,23,42,0.12)",
+  background: "var(--card)",
 };
 
-export const chartAxisTick = { fontSize: 12, fill: "var(--ink-soft)" };
+export const chartAxisTick = { fontSize: 11, fill: "var(--gray-600)" };
 
 export const chartGridProps = {
-  stroke: "var(--rule)",
+  stroke: "var(--border)",
+  strokeDasharray: "3 3",
   vertical: false,
 } as const;
 

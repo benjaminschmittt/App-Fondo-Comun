@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
+import { Lock, User } from "lucide-react";
 import { login, type LoginState } from "./actions";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -14,28 +15,45 @@ export function LoginForm() {
   const [state, formAction, pending] = useActionState(login, initialState);
 
   return (
-    <form action={formAction} className="space-y-5">
-      <div className="space-y-2">
+    <form action={formAction} className="space-y-4">
+      <div className="space-y-1.5">
         <Label htmlFor="email">Email</Label>
-        <Input
-          id="email"
-          name="email"
-          type="email"
-          required
-          autoComplete="username"
-          placeholder="tu@email.com"
-        />
+        <div className="relative">
+          <User className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="username"
+            placeholder="tu@email.com"
+            className="pl-8"
+          />
+        </div>
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="password">Contraseña</Label>
-        <Input
-          id="password"
-          name="password"
-          type="password"
-          required
-          autoComplete="current-password"
-        />
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between">
+          <Label htmlFor="password">Contraseña</Label>
+          <Link
+            href="/recuperar"
+            className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+          >
+            ¿Olvidaste tu contraseña?
+          </Link>
+        </div>
+        <div className="relative">
+          <Lock className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            id="password"
+            name="password"
+            type="password"
+            required
+            autoComplete="current-password"
+            placeholder="••••••••"
+            className="pl-8"
+          />
+        </div>
       </div>
 
       {state?.error && (
@@ -44,18 +62,9 @@ export function LoginForm() {
         </Alert>
       )}
 
-      <Button type="submit" size="lg" disabled={pending} className="w-full">
+      <Button type="submit" disabled={pending} className="w-full">
         {pending ? "Ingresando..." : "Ingresar"}
       </Button>
-
-      <div>
-        <Link
-          href="/recuperar"
-          className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
-        >
-          ¿Olvidaste tu contraseña?
-        </Link>
-      </div>
     </form>
   );
 }

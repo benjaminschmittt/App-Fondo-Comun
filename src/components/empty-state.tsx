@@ -1,3 +1,4 @@
+import { Inbox } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function EmptyState({
@@ -16,22 +17,18 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "border-y border-border py-10 text-center",
+        "flex flex-col items-center justify-center gap-2 py-10 text-center",
         className
       )}
     >
-      {icon && (
-        <div className="mb-3 flex justify-center text-muted-foreground">
-          {icon}
-        </div>
-      )}
-      <div className="font-heading text-lg text-foreground">{title}</div>
+      <div className="flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground">
+        {icon ?? <Inbox className="size-5" />}
+      </div>
+      <div className="text-sm font-medium text-foreground">{title}</div>
       {description && (
-        <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
-          {description}
-        </p>
+        <p className="max-w-xs text-sm text-muted-foreground">{description}</p>
       )}
-      {action && <div className="mt-4">{action}</div>}
+      {action}
     </div>
   );
 }

@@ -28,8 +28,8 @@ export function RecoverForm() {
   }
 
   return (
-    <form action={formAction} className="space-y-5">
-      <div className="space-y-2">
+    <form action={formAction} className="space-y-4">
+      <div className="space-y-1.5">
         <Label htmlFor="email">Email</Label>
         <Input
           id="email"
@@ -46,14 +46,14 @@ export function RecoverForm() {
         </Alert>
       )}
 
-      <Button type="submit" size="lg" disabled={pending} className="w-full">
+      <Button type="submit" disabled={pending} className="w-full">
         {pending ? "Enviando..." : "Enviar link de recuperacion"}
       </Button>
 
-      <div>
+      <div className="text-center">
         <Link
           href="/login"
-          className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+          className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
         >
           Volver al login
         </Link>
