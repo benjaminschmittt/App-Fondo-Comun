@@ -13,8 +13,8 @@ export function VerifyForm() {
   const [state, formAction, pending] = useActionState(verificarCodigo, initialState);
 
   return (
-    <form action={formAction} className="space-y-4">
-      <div className="space-y-1.5">
+    <form action={formAction} className="space-y-5">
+      <div className="space-y-2">
         <Label htmlFor="code">Código de 6 dígitos</Label>
         <Input
           id="code"
@@ -35,7 +35,7 @@ export function VerifyForm() {
         </Alert>
       )}
 
-      <Button type="submit" disabled={pending} className="w-full">
+      <Button type="submit" size="lg" disabled={pending} className="w-full">
         {pending ? "Verificando..." : "Verificar"}
       </Button>
     </form>

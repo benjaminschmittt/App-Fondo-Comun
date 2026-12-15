@@ -71,27 +71,34 @@ proyecto, desplegado en Vercel.
   automáticamente. **La UI todavía NO expone selección de fondo** — el
   dashboard resuelve el fondo default por consulta
   (`getDefaultFundId()` en `src/data/fondo.ts`), nunca un id hardcodeado.
-- **Rediseño Visual (V0→V6): completo.** shadcn/ui instalado (componentes
-  propios en `src/components/ui/`), tokens reales de Tailwind en
-  `globals.css` + espejados en `src/lib/theme.ts` (`CHART_COLORS` y
-  formatters — el objeto de color `C` que existía ahí se eliminó, quedó sin
-  uso cuando todas las pantallas migraron a clases de Tailwind).
-  **Paleta pivotada a mitad de rediseño:** ya no es navy/dorado — es
-  **azul noche `#0F172A` + petróleo `#0F766E`** (sin dorado), decidido tras
-  revisar referencias reales de wealth management (Addepar, J.P. Morgan
-  Private Bank). Los nombres de variable (`--navy`, `--gold` en
-  `globals.css`) quedaron como legado del sistema anterior — sus VALORES
-  son los nuevos, no te confundas si ves `bg-navy`/`text-gold` en el código.
-  Tipografía unificada a Inter (Fraunces descartada).
-  Componentes base nuevos en `src/components/`: `MetricCard`, `SectionCard`,
-  `DataTable`, `ChartCard`, `StatusBadge`, `EmptyState`, `UploadCard`
-  (drag-and-drop), `AdminShell` (sidebar real, `admin-sidebar.tsx`) y
-  `ClientTopbar` — reemplazan el `app-header.tsx` viejo (borrado) y las
-  cards/tablas caseras duplicadas por pantalla. Login, recuperar,
-  actualizar-password, 404, error, spinner, dashboard del cliente y panel
-  admin (listado + import Excel) ya están reescritos sobre estos
-  componentes. Verificado número por número contra los valores de antes del
-  rediseño — ningún cálculo cambió.
+- **Rediseño Visual: dos vueltas, la vigente es la 2ª (2026-12-15).** La 1ª
+  (V0→V6, navy/petróleo con Inter, cards con sombra, logo circular con "F",
+  etiquetas en mayúscula espaciadas, gradiente en el login) se descartó porque
+  "parecía hecho con IA". La vigente es la dirección **"Estado de cuenta"**,
+  elegida por el usuario entre tres propuestas (A estado de cuenta, B libro
+  mayor, C banca clásica): papel crema `#F4F0E6`, tinta `#1C1B18`, **un solo
+  verde `#2E5E45`**; Newsreader (serif, títulos y cifras) + Source Sans 3
+  (texto), cargadas con `next/font` en `layout.tsx`. **Sin cards, sin sombras,
+  sin esquinas redondeadas** (`--radius: 0.125rem`, así todo shadcn queda
+  recto): la jerarquía la dan la tipografía y las líneas finas. Tokens en
+  `globals.css` (`--paper`, `--ink`, `--green`, `--rule`…; los nombres viejos
+  `--navy`/`--gold`/`--gray-*` ya no existen) y espejados en
+  `src/lib/theme.ts` (`CHART_COLORS` + formatters). No reintroduzcas: logo
+  circular, mayúsculas con tracking (`label-eyebrow` se borró), `fade-up`,
+  íconos dentro de inputs, KPI en cards, pastillas de color (`StatusBadge` es
+  texto + marcador cuadrado) ni gráfico de torta (la composición son barras
+  finas). Componentes en `src/components/`: `SectionCard` (sección con regla
+  de tinta arriba — el nombre es histórico), `MetricCard` (celda de la fila de
+  indicadores), `DataTable`, `ChartCard`, `StatusBadge`, `EmptyState`,
+  `UploadCard`, `AdminShell` (índice de texto, sin íconos), `ClientTopbar`
+  (sin props) y `AuthShell`/`AuthHeader` (marco de login, recuperar, 2FA,
+  404, error y sin-cliente). El PDF del reporte (`src/lib/pdf`) usa la misma
+  paleta y Times integrada (sin registrar fuentes). Las cifras del dashboard
+  no cambiaron: solo presentación (un único cambio de formato: los
+  porcentajes de composición y de posiciones ahora usan coma, es-AR).
+  Pendiente: las pantallas de admin y 2FA no se vieron con sesión real
+  (necesitan login/2FA); se verificaron con una ruta de vista previa
+  temporal y datos inventados, ya borrada.
 - **Fase 3, Etapa 3:** 2FA obligatorio para admin (Supabase Auth MFA/TOTP
   nativo, sin servicio externo). `requireAdmin()` en `src/data/auth.ts`
   chequea el Authenticator Assurance Level: sin factor → `/configurar-2fa`,

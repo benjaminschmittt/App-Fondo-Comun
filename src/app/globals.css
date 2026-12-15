@@ -6,32 +6,25 @@
 
 /* ============================================================
    Sistema de diseño — Portal de Clientes, Fondo Privado
-   Rediseño visual (ver plan). Paleta banca privada / wealth
-   management: azul noche + petroleo, siempre en modo claro (esta
-   app no tiene toggle de dark mode, "fondo siempre claro" a
-   proposito para un portal financiero).
+   Direccion "Estado de cuenta": papel crema, tinta, un solo verde.
+   Sin cards, sin sombras, sin esquinas redondeadas: la jerarquia la
+   dan la tipografia (serif para titulos y cifras) y las lineas finas.
+   Siempre en modo claro (esta app no tiene toggle de dark mode).
    ============================================================ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-inter);
-  --font-heading: var(--font-inter);
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-newsreader);
+  --font-heading: var(--font-newsreader);
 
-  /* Paleta de marca, expuesta como utilidades de Tailwind
-     (bg-navy, text-gold-soft, border-gray-200, etc. — nombres
-     historicos, ver nota de valores mas abajo: navy = azul noche,
-     gold = petroleo). */
-  --color-navy-900: var(--navy-900);
-  --color-navy-800: var(--navy-800);
-  --color-navy: var(--navy);
-  --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
+  /* Paleta de marca, expuesta como utilidades de Tailwind. */
+  --color-paper: var(--paper);
   --color-ink: var(--ink);
-  --color-gray-600: var(--gray-600);
-  --color-gray-400: var(--gray-400);
-  --color-gray-200: var(--gray-200);
+  --color-green: var(--green);
+  --color-green-deep: var(--green-deep);
+  --color-rule: var(--rule);
   --color-pos: var(--pos);
   --color-pos-soft: var(--pos-soft);
   --color-neg: var(--neg);
@@ -78,107 +71,66 @@
 }
 
 .tnum {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Label chico en mayúscula (KPI, encabezado de tabla, stat) — el color
-   queda a cargo de quien la usa, varía según fondo claro/oscuro. */
-.label-eyebrow {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
-.fade-up {
-  animation: fadeUp 0.45s ease both;
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fade-up {
-    animation: none;
-  }
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 :root {
-  /* Paleta de marca — fuente de verdad unica. src/lib/theme.ts (JS, para
-     Recharts/SVG) tiene que quedar en sincro con estos mismos valores.
-     Identidad "banca privada / wealth management": azul noche + petroleo,
-     sin dorado (decision tomada tras revisar Addepar/J.P. Morgan Private
-     Bank — el color se usa con moderacion, nunca como protagonista).
-     Los nombres de variable (navy/gold) quedan como legado del sistema
-     anterior; los VALORES son los nuevos. */
-  --navy-900: #060b14;
-  --navy-800: #1e293b;
-  --navy: #0f172a;
-  --gold: #0f766e;
-  --gold-soft: #5eead4;
-  --ink: #111827;
-  --gray-600: #6b7280;
-  --gray-400: #9ca3af;
-  --gray-200: #e5e7eb;
-  --pos: #15803d;
-  --pos-soft: #ecfdf5;
-  --neg: #b91c1c;
-  --neg-soft: #fef2f2;
-  --warn: #b45309;
-  --warn-soft: #fffbeb;
+  /* Paleta — fuente de verdad unica. src/lib/theme.ts (JS, para
+     Recharts/SVG) tiene que quedar en sincro con estos valores.
+     Contrastes (sobre --paper): ink 15:1, ink-soft 5:1, green 6.6:1. */
+  --paper: #f4f0e6;
+  --paper-raised: #fbf8f0;
+  --paper-sunk: #ebe6d8;
+  --ink: #1c1b18;
+  --ink-soft: #6b665a;
+  --rule: #d2cbb9;
+  --rule-strong: #918b7a;
+  --green: #2e5e45;
+  --green-deep: #234a37;
+  --pos: #2e5e45;
+  --pos-soft: #e6ece4;
+  --neg: #9b2c2c;
+  --neg-soft: #f3e3df;
+  --warn: #8a5a12;
+  --warn-soft: #f3e8d2;
 
-  --radius: 0.5rem;
+  /* Casi cuadrado a proposito: con este radio todo lo que en shadcn usa
+     rounded-md/lg/xl (botones, inputs, dialogos, menues) queda recto. */
+  --radius: 0.125rem;
 
-  /* Sombra de card — misma identidad que el hero del login (elevacion via
-     sombra profunda tintada de navy, no un borde fino). --shadow-card es
-     la versión suave para cards blancas sobre el fondo claro de la app;
-     --shadow-hero es la versión fuerte del login, para elementos oscuros
-     (card hero del dashboard, el propio card de login). */
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 16px 32px -16px rgba(15, 23, 42, 0.18);
-  --shadow-hero: 0 20px 45px -12px rgba(15, 23, 42, 0.35);
-
-  --background: #f7f8fa;
+  --background: var(--paper);
   --foreground: var(--ink);
-  --card: #ffffff;
+  --card: var(--paper-raised);
   --card-foreground: var(--ink);
-  --popover: #ffffff;
+  --popover: var(--paper-raised);
   --popover-foreground: var(--ink);
-  --primary: var(--navy);
-  --primary-foreground: #ffffff;
-  --secondary: #eef1f6;
+  --primary: var(--green);
+  --primary-foreground: #f8f5ec;
+  --secondary: var(--paper-sunk);
   --secondary-foreground: var(--ink);
-  --muted: #eef1f6;
-  --muted-foreground: var(--gray-600);
-  --accent: var(--gold);
-  --accent-foreground: #ffffff;
+  --muted: var(--paper-sunk);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--paper-sunk);
+  --accent-foreground: var(--ink);
   --destructive: var(--neg);
-  --border: var(--gray-200);
-  --input: var(--gray-200);
-  --ring: var(--gold);
-  --chart-1: var(--navy);
-  --chart-2: var(--gold);
-  --chart-3: #3b6ea5;
-  --chart-4: #8aa0b8;
-  --chart-5: #14b8a6;
+  --border: var(--rule);
+  --input: var(--rule-strong);
+  --ring: var(--green);
+  --chart-1: #1c1b18;
+  --chart-2: #2e5e45;
+  --chart-3: #8a7a55;
+  --chart-4: #6f8f7a;
+  --chart-5: #b9ae93;
 
-  /* Sidebar del admin: oscura a proposito, para diferenciar el
-     back-office del portal de cliente (claro). */
-  --sidebar: var(--navy-900);
-  --sidebar-foreground: #f7f8fa;
-  --sidebar-primary: var(--gold);
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: var(--navy-800);
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-ring: var(--gold);
+  /* Sidebar del admin: papel un tono mas oscuro, separado por una linea. */
+  --sidebar: var(--paper-sunk);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--green);
+  --sidebar-primary-foreground: #f8f5ec;
+  --sidebar-accent: transparent;
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--rule);
+  --sidebar-ring: var(--green);
 }
 
 @layer base {
@@ -190,5 +142,8 @@
   }
   html {
     @apply font-sans;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--green) 22%, transparent);
   }
 }

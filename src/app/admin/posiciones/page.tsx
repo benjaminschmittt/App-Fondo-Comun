@@ -70,7 +70,7 @@ export default async function PosicionesPage() {
   ];
 
   return (
-    <div className="fade-up space-y-5">
+    <div className="space-y-10">
       <h1 className="sr-only">Panel administrador — Posiciones</h1>
       <SectionCard
         title={`Posiciones (${posiciones.length})`}

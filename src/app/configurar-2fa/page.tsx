@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/data/auth";
 import { createClient } from "@/lib/supabase/server";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { AuthShell } from "@/components/auth-shell";
 import { EnrollForm } from "./enroll-form";
 
 export const metadata: Metadata = { title: "Configurar verificación en dos pasos" };
@@ -45,28 +45,15 @@ export default async function Configurar2FAPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-5">
-      <div className="fade-up w-full max-w-105">
-        <Card>
-          <CardHeader>
-            <h1 className="font-heading text-xl text-ink">
-              Configurá la verificación en dos pasos
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              Es obligatoria para cuentas de administrador. Escaneá el código con
-              Google Authenticator, Authy o una app similar, y confirmá con el código
-              de 6 dígitos.
-            </p>
-          </CardHeader>
-          <CardContent>
-            <EnrollForm
-              factorId={data.id}
-              qrCode={data.totp.qr_code}
-              secret={data.totp.secret}
-            />
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+    <AuthShell
+      title="Configurá la verificación en dos pasos"
+      description="Es obligatoria para cuentas de administrador. Escaneá el código con Google Authenticator, Authy o una app similar, y confirmá con el código de 6 dígitos."
+    >
+      <EnrollForm
+        factorId={data.id}
+        qrCode={data.totp.qr_code}
+        secret={data.totp.secret}
+      />
+    </AuthShell>
   );
 }

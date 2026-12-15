@@ -21,22 +21,22 @@ export function EnrollForm({
   const [state, formAction, pending] = useActionState(confirmarEnrolamiento, initialState);
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} className="space-y-5">
       <input type="hidden" name="factorId" value={factorId} />
 
-      <div className="mx-auto flex size-44 items-center justify-center rounded-xl border border-border bg-white p-2">
+      <div className="mx-auto flex size-44 items-center justify-center border border-border bg-white p-2">
         {/* eslint-disable-next-line @next/next/no-img-element -- data URI de Supabase, no un asset optimizable */}
         <img src={qrCode} alt="Código QR para configurar la app autenticadora" className="size-full" />
       </div>
 
-      <div className="rounded-lg bg-muted px-3 py-2 text-center">
-        <div className="label-eyebrow text-muted-foreground">
+      <div className="border-y border-border py-3 text-center">
+        <div className="text-sm text-muted-foreground">
           O ingresá esta clave manualmente
         </div>
-        <div className="tnum mt-1 text-sm font-medium break-all text-ink">{secret}</div>
+        <div className="tnum mt-1 text-sm font-medium break-all text-foreground">{secret}</div>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label htmlFor="code">Código de 6 dígitos</Label>
         <Input
           id="code"
@@ -56,7 +56,7 @@ export function EnrollForm({
         </Alert>
       )}
 
-      <Button type="submit" disabled={pending} className="w-full">
+      <Button type="submit" size="lg" disabled={pending} className="w-full">
         {pending ? "Verificando..." : "Confirmar y activar"}
       </Button>
     </form>

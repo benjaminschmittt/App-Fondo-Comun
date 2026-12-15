@@ -52,7 +52,7 @@ export default async function ValuacionesPage() {
   ];
 
   return (
-    <div className="fade-up space-y-5">
+    <div className="space-y-10">
       <h1 className="sr-only">Panel administrador — Valuaciones</h1>
       <SectionCard
         title={`Valuaciones (${valuaciones.length})`}

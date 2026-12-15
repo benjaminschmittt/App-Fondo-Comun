@@ -3,15 +3,13 @@
 // src/app/globals.css (fuente de verdad del sistema de diseño) —
 // Recharts/SVG necesitan un string de color en JS, no aceptan clases
 // de Tailwind. El resto de la app usa las utilidades de Tailwind
-// (bg-navy, text-gold, etc., ver comentario en globals.css sobre esos
-// nombres historicos) en vez de un objeto de color en JS.
+// (text-ink, text-green, bg-paper, etc.) en vez de un objeto de color en JS.
 export const CHART_COLORS = [
-  "#0f172a", // chart-1 / navy
-  "#0f766e", // chart-2 / gold (petroleo)
-  "#3b6ea5", // chart-3
-  "#8aa0b8", // chart-4
-  "#14b8a6", // chart-5
-  "#5eead4",
+  "#1c1b18", // chart-1 / tinta
+  "#2e5e45", // chart-2 / verde
+  "#8a7a55", // chart-3
+  "#6f8f7a", // chart-4
+  "#b9ae93", // chart-5
 ];
 
 export const money = (n: number, dec = 0) =>

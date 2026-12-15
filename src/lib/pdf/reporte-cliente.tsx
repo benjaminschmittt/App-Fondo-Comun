@@ -3,59 +3,60 @@ import { Document, Page, Text, View, StyleSheet, renderToBuffer } from "@react-p
 import { money, pct, numero, fechaLarga } from "@/lib/theme";
 import type { MiInversion } from "@/data/inversion";
 
-// Colores tomados directo de src/app/globals.css (misma paleta que el
-// dashboard) — react-pdf no puede leer variables CSS, asi que quedan
-// como constantes acá. Si la paleta cambia en globals.css, hay que
-// actualizar esto a mano tambien.
+// Colores tomados de src/app/globals.css (misma tinta y mismo verde que el
+// dashboard) — react-pdf no puede leer variables CSS, asi que quedan como
+// constantes acá. Si la paleta cambia en globals.css, hay que actualizar
+// esto a mano tambien. Fondo blanco a proposito: es un documento para
+// imprimir. Tipografia: Times (serif integrada de PDF) para el nombre, los
+// titulos y las cifras; Helvetica para el texto — sin registrar fuentes, asi
+// la generacion no depende de descargas externas.
 const COLORS = {
-  navy: "#0f172a",
-  petroleo: "#0f766e",
-  ink: "#111827",
-  muted: "#6b7280",
-  border: "#e5e7eb",
-  cardBg: "#f8fafc",
-  pos: "#15803d",
-  neg: "#b91c1c",
+  tinta: "#1c1b18",
+  verde: "#2e5e45",
+  muted: "#6b665a",
+  border: "#d2cbb9",
+  pos: "#2e5e45",
+  neg: "#9b2c2c",
 };
 
 const styles = StyleSheet.create({
-  page: { padding: 40, fontSize: 10, fontFamily: "Helvetica", color: COLORS.ink },
+  page: { padding: 40, fontSize: 10, fontFamily: "Helvetica", color: COLORS.tinta },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-start",
     marginBottom: 24,
     paddingBottom: 16,
-    borderBottomWidth: 1.5,
-    borderBottomColor: COLORS.navy,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.tinta,
     borderBottomStyle: "solid",
   },
-  brand: { fontSize: 15, fontFamily: "Helvetica-Bold", color: COLORS.navy },
-  brandSub: { fontSize: 8, color: COLORS.muted, marginTop: 2, textTransform: "uppercase", letterSpacing: 1 },
+  brand: { fontSize: 20, fontFamily: "Times-Roman", color: COLORS.tinta },
+  brandSub: { fontSize: 9, color: COLORS.muted, marginTop: 3 },
   metaRight: { alignItems: "flex-end" },
   metaLabel: { fontSize: 8, color: COLORS.muted },
   metaValue: { fontSize: 10, fontFamily: "Helvetica-Bold", marginTop: 2 },
   sectionTitle: {
-    fontSize: 9,
-    fontFamily: "Helvetica-Bold",
-    color: COLORS.navy,
-    textTransform: "uppercase",
-    letterSpacing: 0.5,
+    fontSize: 14,
+    fontFamily: "Times-Roman",
+    color: COLORS.tinta,
     marginBottom: 8,
-    marginTop: 20,
+    marginTop: 22,
   },
   summaryGrid: { flexDirection: "row" },
   summaryCard: {
     flex: 1,
-    padding: 10,
+    paddingTop: 8,
+    paddingRight: 8,
     marginRight: 10,
-    backgroundColor: COLORS.cardBg,
-    borderRadius: 4,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.tinta,
+    borderTopStyle: "solid",
   },
   summaryCardLast: { marginRight: 0 },
-  summaryLabel: { fontSize: 7, color: COLORS.muted, textTransform: "uppercase", letterSpacing: 0.5 },
-  summaryValue: { fontSize: 13, fontFamily: "Helvetica-Bold", color: COLORS.navy, marginTop: 4 },
-  summarySub: { fontSize: 8, marginTop: 2, color: COLORS.muted },
+  summaryLabel: { fontSize: 8, color: COLORS.muted },
+  summaryValue: { fontSize: 15, fontFamily: "Times-Roman", color: COLORS.tinta, marginTop: 4 },
+  summarySub: { fontSize: 8, marginTop: 3, color: COLORS.muted },
   table: { marginTop: 4 },
   tableRow: {
     flexDirection: "row",
@@ -67,12 +68,12 @@ const styles = StyleSheet.create({
   tableHeaderRow: {
     flexDirection: "row",
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.navy,
+    borderBottomColor: COLORS.tinta,
     borderBottomStyle: "solid",
     paddingBottom: 6,
     marginBottom: 2,
   },
-  th: { fontSize: 7.5, fontFamily: "Helvetica-Bold", color: COLORS.muted, textTransform: "uppercase" },
+  th: { fontSize: 8, color: COLORS.muted },
   td: { fontSize: 9 },
   colFecha: { width: "25%" },
   colTipo: { width: "25%" },

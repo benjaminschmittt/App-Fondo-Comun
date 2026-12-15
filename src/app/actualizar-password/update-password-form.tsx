@@ -16,8 +16,8 @@ export function UpdatePasswordForm() {
   );
 
   return (
-    <form action={formAction} className="space-y-4">
-      <div className="space-y-1.5">
+    <form action={formAction} className="space-y-5">
+      <div className="space-y-2">
         <Label htmlFor="password">Nueva contraseña</Label>
         <Input
           id="password"
@@ -28,7 +28,7 @@ export function UpdatePasswordForm() {
         />
       </div>
 
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label htmlFor="confirmar">Confirmar contraseña</Label>
         <Input
           id="confirmar"
@@ -45,7 +45,7 @@ export function UpdatePasswordForm() {
         </Alert>
       )}
 
-      <Button type="submit" disabled={pending} className="w-full">
+      <Button type="submit" size="lg" disabled={pending} className="w-full">
         {pending ? "Guardando..." : "Guardar nueva contraseña"}
       </Button>
     </form>

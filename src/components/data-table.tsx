@@ -40,10 +40,7 @@ export function DataTable<T>({
           {columns.map((col) => (
             <TableHead
               key={col.key}
-              className={cn(
-                "label-eyebrow text-muted-foreground",
-                col.align === "right" && "text-right"
-              )}
+              className={cn(col.align === "right" && "text-right")}
             >
               {col.header}
             </TableHead>

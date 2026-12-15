@@ -1,51 +1,39 @@
-import { LogOut } from "lucide-react";
-import { fechaLarga } from "@/lib/theme";
 import { logout } from "@/app/actions";
-import { Button } from "@/components/ui/button";
 
-export function ClientTopbar({
-  nombre,
-  fechaCorte,
-}: {
-  nombre: string;
-  fechaCorte?: Date | null;
-}) {
+const LINK =
+  "text-foreground underline-offset-4 hover:underline focus-visible:underline";
+
+export function ClientTopbar() {
   return (
-    <header className="sticky top-0 z-10 flex items-center justify-between bg-primary px-5 py-3 shadow-[0_2px_20px_rgba(15,23,42,0.25)] md:px-8">
-      <div className="flex items-center gap-3">
-        <div className="flex size-9 items-center justify-center rounded-full border-[1.5px] border-gold">
-          <span className="font-heading text-[17px] font-semibold text-gold-soft">
-            F
+    <header className="border-b border-foreground/80">
+      <div className="mx-auto flex max-w-[1160px] items-baseline justify-between gap-6 px-5 py-5 md:px-8">
+        <div className="flex items-baseline gap-3">
+          <span className="font-heading text-[22px] leading-none whitespace-nowrap text-foreground sm:text-2xl">
+            Fondo Privado
+          </span>
+          <span className="hidden text-sm text-muted-foreground sm:inline">
+            Portal de clientes
           </span>
         </div>
-        <div>
-          <div className="font-heading text-base leading-tight text-white">
-            Fondo Privado
-          </div>
-          <div className="text-[10.5px] tracking-wider text-white/55 uppercase">
-            Portal de Clientes
-          </div>
-        </div>
-      </div>
-      <div className="flex items-center gap-4">
-        <div className="hidden text-right sm:block">
-          <div className="text-[13.5px] font-semibold text-white">{nombre}</div>
-          {fechaCorte && (
-            <div className="text-[11px] text-white/55">
-              Datos al {fechaLarga(fechaCorte)}
-            </div>
-          )}
-        </div>
-        <form action={logout}>
-          <Button
-            type="submit"
-            variant="outline"
-            size="sm"
-            className="gap-1.5 border-white/25 bg-transparent text-white hover:bg-white/10 hover:text-white"
-          >
-            <LogOut size={15} /> Salir
-          </Button>
-        </form>
+        <nav aria-label="Principal" className="flex items-baseline gap-4 text-sm sm:gap-5">
+          <a href="#resumen" className={LINK}>
+            Resumen
+          </a>
+          <a href="#documentos" className={`${LINK} hidden sm:inline`}>
+            Documentos
+          </a>
+          <a href="/dashboard/reporte" download className={LINK}>
+            Reporte
+          </a>
+          <form action={logout} className="inline">
+            <button
+              type="submit"
+              className="cursor-pointer text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:underline"
+            >
+              Salir
+            </button>
+          </form>
+        </nav>
       </div>
     </header>
   );

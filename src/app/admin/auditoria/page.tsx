@@ -59,7 +59,7 @@ export default async function AuditoriaPage({
   ];
 
   return (
-    <div className="fade-up space-y-5">
+    <div className="space-y-10">
       <h1 className="sr-only">Panel administrador — Auditoría</h1>
       <SectionCard title={`Historial de auditoría (${logs.length}${logs.length === 100 ? "+" : ""})`}>
         <form method="get" className="mb-4 flex items-center gap-2">

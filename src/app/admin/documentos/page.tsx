@@ -43,7 +43,7 @@ export default async function DocumentosAdminPage() {
   ];
 
   return (
-    <div className="fade-up space-y-5">
+    <div className="space-y-10">
       <h1 className="sr-only">Panel administrador — Documentos</h1>
       <SectionCard title="Subir documento">
         <p className="mb-4 text-[13px] text-muted-foreground">

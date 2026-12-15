@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/data/auth";
 import { createClient } from "@/lib/supabase/server";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { AuthShell } from "@/components/auth-shell";
 import { VerifyForm } from "./verify-form";
 
 export const metadata: Metadata = { title: "Verificación en dos pasos" };
@@ -27,22 +27,11 @@ export default async function Verificar2FAPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-5">
-      <div className="fade-up w-full max-w-105">
-        <Card>
-          <CardHeader>
-            <h1 className="font-heading text-xl text-ink">
-              Verificación en dos pasos
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              Ingresá el código de tu app autenticadora para continuar.
-            </p>
-          </CardHeader>
-          <CardContent>
-            <VerifyForm />
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+    <AuthShell
+      title="Verificación en dos pasos"
+      description="Ingresá el código de tu app autenticadora para continuar."
+    >
+      <VerifyForm />
+    </AuthShell>
   );
 }

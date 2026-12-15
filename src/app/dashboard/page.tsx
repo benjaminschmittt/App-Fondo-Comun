@@ -16,7 +16,7 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <ClientTopbar nombre={data.nombre} fechaCorte={data.fondo.fechaCorte} />
+      <ClientTopbar />
       <DashboardView data={data} documentos={documentos} cobrosFee={cobrosFee} />
     </>
   );

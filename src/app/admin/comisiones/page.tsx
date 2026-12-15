@@ -59,7 +59,7 @@ export default async function ComisionesPage() {
       header: "",
       align: "right",
       render: (p) => (
-        <Link href={`/admin/comisiones/${p.id}`} className="text-sm font-semibold text-accent hover:underline">
+        <Link href={`/admin/comisiones/${p.id}`} className="text-sm font-semibold text-primary underline-offset-4 hover:underline">
           Ver
         </Link>
       ),
@@ -67,7 +67,7 @@ export default async function ComisionesPage() {
   ];
 
   return (
-    <div className="fade-up space-y-5">
+    <div className="space-y-10">
       <h1 className="sr-only">Panel administrador — Comisiones</h1>
       <SectionCard title="Nuevo período de comisión">
         {fechasDeCorte.length === 0 ? (

@@ -70,7 +70,7 @@ export default async function MovimientosPage() {
   ];
 
   return (
-    <div className="fade-up space-y-5">
+    <div className="space-y-10">
       <h1 className="sr-only">Panel administrador — Movimientos</h1>
       <SectionCard
         title={`Aportes y retiros (${movimientos.length})`}
