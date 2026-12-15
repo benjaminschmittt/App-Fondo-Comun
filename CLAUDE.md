@@ -48,6 +48,8 @@ proyecto, desplegado en Vercel.
   limitado, ~2-4 emails/hora). El usuario creo una cuenta en Resend pero
   decidio no verificar un dominio todavia, asi que sigue pendiente — no
   asumas que esta resuelto sin preguntar.
+- **Supabase se pausa por inactividad (plan gratis).** Pasó entre nov y dic 2026: el login de la app falla con cualquier credencial mientras la base está pausada. Se reactiva desde el dashboard (Resume project, hay 1 año de margen). Tras reanudar, el pooler tarda unos minutos más que Auth en responder. Los datos quedaron intactos. Para que no se repita: plan Pro, o entrar a la app de vez en cuando.
+- **RLS en `_prisma_migrations`:** aplicada el 2026-12-15 (migración `20261116230000_rls_prisma_migrations`). Antes la `anon` key podía leer esa tabla por la API REST.
 - **Backups de Supabase:** nunca confirmados por el usuario. No asumir que
   estan resueltos antes de sugerir operar con dinero real.
 
